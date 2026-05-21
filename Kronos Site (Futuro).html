@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<title>Kronos</title>
+
+<style>
+	h1 {
+	font-size: 600%;
+	text-align: center;
+	}
+	
+	h2 {
+	font-size: 300%;
+	text-align: center;
+	}
+	
+
+
+	.corpo {
+	text-align: center;
+	font-size: 20px;
+	}
+
+	.bot {
+	cursor: pointer;
+	width: 200px;
+    height: 100px;
+	text-align: center;
+	font-size: 70%;
+	}
+	
+	.caixa {
+	width: 150px;
+    height: 80px;
+	font-size: 100%;
+	}
+	
+	.var {
+	text-align: right;
+	color: white;
+	font-size: 40px;
+	}
+	
+	.resp {
+	font-size:200%;
+	}
+	
+</style>
+
+<body>
+
+<h1> Kronos <h1>
+<section class="corpo">
+
+	<h2> Calcular Futuro <h2>
+		<p> Inicio </p>
+		<input class="caixa" "type="text" id="FIhor"> : <input class="caixa" "type="text" id="FImin">
+		<br />
+		<p> Tempo </p>
+		<input class="caixa" "type="text" id="VFhor"> : <input class="caixa" "type="text" id="VFmin"> 
+		<br /> <br />
+		<button  onclick="Futuro()" class="bot" >Calcular</button>
+		<br /> <br />
+		Resultado: 
+		<br />
+		<section class="resp">
+		<br />
+		<PResultFH></PResultFH>:<PResultFM></PResultFM>
+		</section>
+		<br /> <br />
+		Dias depois: 
+		<section class="resp"> <p id=FinalKey /p>
+		</section>
+		
+</section>
+		
+	<section class="var">
+		<p id=Key /p>kk
+		<p id=FinalKey /p>fk
+		<p id=MKey /p>mk
+		<p id=Minuto /p>mm
+		<p id=FinalKeyM /p>fkm
+		<p id=Toma /p>tt
+		<p id=MinPlus /p>mp
+		</section>
+		
+</body>
+<script>
+
+function Futuro(){
+		var FIhor = document.querySelector('#FIhor')
+		var FImin = document.querySelector('#FImin')
+		var VFhor = document.querySelector('#VFhor')
+		var VFmin = document.querySelector('#VFmin')
+		var PResultFH = document.querySelector('PResultFH')
+		var PResultFM = document.querySelector('PResultFM')
+		var Key = document.querySelector('Key')
+		var Hora = document.querySelector('#Hora')
+		var Hora = document.querySelector('Hora')
+		var Key = document.querySelector('#Key')
+
+		var Mkey = document.querySelector('Mkey')
+		var Mkey = document.querySelector('#Mkey')
+		var Minuto = document.querySelector('Minuto')
+		var Minuto = document.querySelector('#Minuto')
+		var FinalKeyF = document.querySelector('#FinalKeyM')
+		var FinalKeyF = document.querySelector('FinalKeyM')
+		var FinalKey = document.querySelector('FinalKey')
+		var MinPlus = document.querySelector('MinPlus')
+		var MinPlus = document.querySelector('#MinPlus')
+		var Toma = document.querySelector('Toma')
+		var Toma = document.querySelector('#Toma')
+		
+		document.getElementById('Key').innerHTML = parseInt(FIhor.value) / 24 + parseInt(VFhor.value) / 24;
+		
+		document.getElementById('MKey').innerHTML = parseInt(FImin.value) / 60 + parseInt(VFmin.value) / 60;
+		
+		PResultFM.innerHTML = parseInt(FImin.value) + parseInt(VFmin.value);
+		
+		document.getElementById('FinalKey').innerHTML = Math.trunc(Key.innerHTML);
+		document.getElementById('FinalKeyM').innerHTML = Math.trunc(MKey.innerHTML);
+		
+		document.getElementById('MinPlus').innerHTML = parseInt(FinalKeyM.innerHTML) * 60;
+		
+		Minuto.innerHTML = parseInt(PResultFM.innerHTML) - parseInt(MinPlus.innerHTML);
+	
+		PResultFM.innerHTML = parseInt(Minuto.innerHTML);
+		
+		
+		var FinalKey = document.querySelector('#FinalKey')
+
+		document.getElementById('Toma').innerHTML = 24 * parseInt(FinalKey.innerHTML);
+		
+		PResultFH.innerHTML = parseInt(FIhor.value) + parseInt(VFhor.value) + parseInt(FinalKeyM.innerHTML) - parseInt(Toma.innerHTML);
+		
+		}
+		
+		
+
+</script>
+
